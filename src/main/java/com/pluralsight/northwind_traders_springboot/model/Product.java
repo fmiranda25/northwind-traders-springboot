@@ -8,7 +8,7 @@ public class Product {
     @Id
     @GeneratedValue(strategy =  GenerationType.IDENTITY)
     @Column(name = "ProductID")
-    private Long productId;
+    private Integer productId;
 
     @Column(name = "ProductName")
     private String productName;
@@ -26,7 +26,7 @@ public class Product {
     private double unitPrice;
 
     @Column(name = "UnitsInStock")
-    private Integer unitsInStock;
+    private int unitsInStock;
 
     @Column(name = "UnitsOnOrder")
     private int unitsOnOrder;
@@ -37,12 +37,24 @@ public class Product {
     @Column(name = "Discontinued")
     private int discontinued;
 
-    public Long getId() {
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "CategoryID", insertable = false, updatable = false)
+    private Category category;
+
+    public Category getCategory() {
+        return category;
+    }
+
+    public void setCategory(Category category) {
+        this.category = category;
+    }
+
+    public Integer getProductId() {
         return productId;
     }
 
-    public void setId(Long id) {
-        this.productId = id;
+    public void setProductId(Integer productId) {
+        this.productId = productId;
     }
 
     public String getProductName() {
@@ -85,11 +97,11 @@ public class Product {
         this.unitPrice = unitPrice;
     }
 
-    public Integer getUnitsInStock() {
+    public int getUnitsInStock() {
         return unitsInStock;
     }
 
-    public void setUnitsInStock(Integer unitsInStock) {
+    public void setUnitsInStock(int unitsInStock) {
         this.unitsInStock = unitsInStock;
     }
 

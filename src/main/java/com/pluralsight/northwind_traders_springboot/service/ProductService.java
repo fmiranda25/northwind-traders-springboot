@@ -16,19 +16,19 @@ public class ProductService {
     }
 
     public List<Product> getAllProducts() {
-        return productRepository.findAll();
+        return productRepository.findAllWithCategory();
     }
 
-    public Optional<Product> getProductById(Long id) {
-        return productRepository.findById(id);
+    public Optional<Product> getProductById(Long productId) {
+        return productRepository.findById(productId);
     }
 
     public Product createProduct(Product product) {
         return productRepository.save(product);
     }
 
-    public void deleteProductById(Long id) {
-        productRepository.deleteById(id);
+    public void deleteProductById(Long productId) {
+        productRepository.deleteById(productId);
     }
 
     public List<Product> getProductsByCategoryId(Long categoryId) {

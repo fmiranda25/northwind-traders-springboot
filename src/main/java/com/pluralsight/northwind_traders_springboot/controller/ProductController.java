@@ -17,8 +17,8 @@ public class ProductController {
     }
 
     @GetMapping
-    public List<Product> getAllProducts() {
-        return productService.getAllProducts();
+    public ResponseEntity<List<Product>> getAllProducts() {
+        return ResponseEntity.ok(productService.getAllProducts());
     }
 
     @GetMapping("/{id}")
@@ -29,13 +29,15 @@ public class ProductController {
     }
 
     @GetMapping("/category/{categoryId}")
-    public List<Product> getProductByCategoryId(@PathVariable Long categoryId) {
-        return productService.getProductsByCategoryId(categoryId);
+    public ResponseEntity<List<Product>> getProductByCategoryId(@PathVariable Long categoryId) {
+        List<Product> products = productService.getProductsByCategoryId(categoryId);
+        return ResponseEntity.ok(products);
     }
 
-    @GetMapping("/search/{name}")
-    public List<Product> getPrductByName(@PathVariable String productName) {
-        return productService.searchProductByName(productName);
+    @GetMapping("/search/{productName}")
+    public ResponseEntity<List<Product>> getProductByName(@PathVariable String productName) {
+        List<Product> products = productService.searchProductByName(productName);
+        return ResponseEntity.ok(products);
     }
 
     @PostMapping
